@@ -2,12 +2,8 @@ package com.qa.opencart.base;
 
 import java.util.Properties;
 
-import org.testng.annotations.AfterMethod;
-import org.testng.annotations.AfterSuite;
-import org.testng.annotations.AfterTest;
-import org.testng.annotations.BeforeMethod;
-import org.testng.annotations.BeforeSuite;
-import org.testng.annotations.BeforeTest;
+import org.testng.annotations.AfterClass;
+import org.testng.annotations.BeforeClass;
 
 import com.microsoft.playwright.Page;
 import com.qa.opencart.factory.PlaywrightFactory;
@@ -24,7 +20,7 @@ public class BaseTest {
 	protected RegisterPage registerpage;
 	protected LoginPage loginpage;
 
-	@BeforeTest
+	@BeforeClass
 	public void setup() {
 
 		pf = new PlaywrightFactory();
@@ -34,7 +30,7 @@ public class BaseTest {
 
 	}
 	
-	@AfterTest
+	@AfterClass
 	public void tearDown() {
 		page.context().browser().close();
 	}
